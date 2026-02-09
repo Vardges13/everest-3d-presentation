@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Моделирование для производства | Эверест-Тех</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+            border-bottom: 1px solid #222;
+        }
+        
+        /* Слайд 1 - Обложка */
+        .slide-1 {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        
+        .slide-1 h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .slide-1 .subtitle {
+            font-size: 1.8rem;
+            color: #aaa;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .slide-1 .company {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 60px;
+        }
+        
+        .slide-1 .icon-3d {
+            font-size: 120px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Слайд 2 - Возможности */
+        .slide-2 {
+            background: linear-gradient(180deg, #0f3460 0%, #1a1a2e 100%);
+        }
+        
+        .slide-2 h2 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: #00d4ff;
+        }
+        
+        .capabilities {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+        }
+        
+        .capability-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .capability-card:hover {
+            transform: translateY(-10px);
+            border-color: #00d4ff;
+            box-shadow: 0 20px 40px rgba(0,212,255,0.2);
+        }
+        
+        .capability-card .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .capability-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        
+        .capability-card p {
+            color: #888;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* Слайд 3 - Примеры работ */
+        .slide-3 {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        }
+        
+        .slide-3 h2 {
+            font-size: 3rem;
+            margin-bottom: 50px;
+            color: #7b2cbf;
+        }
+        
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+        }
+        
+        .work-item {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .work-item .preview {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+        }
+        
+        .work-item .info {
+            padding: 25px;
+        }
+        
+        .work-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .work-item p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+        
+        .work-item .format {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 15px;
+            background: rgba(0,212,255,0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #00d4ff;
+        }
+        
+        /* Слайд 4 - Процесс */
+        .slide-4 {
+            background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);
+        }
+        
+        .slide-4 h2 {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: #00d4ff;
+        }
+        
+        .process {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 1200px;
+        }
+        
+        .process-step {
+            flex: 1;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .process-step .number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff, #7b2cbf);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .process-step .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .process-step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .process-step p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .process-arrow {
+            font-size: 30px;
+            color: #444;
+        }
+        
+        /* Слайд 5 - CTA */
+        .slide-5 {
+            background: linear-gradient(135deg, #7b2cbf 0%, #00d4ff 100%);
+        }
+        
+        .slide-5 h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .slide-5 .benefits {
+            display: flex;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .benefit {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .benefit .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .benefit p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 20px 60px;
+            background: #fff;
+            color: #7b2cbf;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        /* Навигация */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot:hover, .nav-dot.active {
+            background: #00d4ff;
+            transform: scale(1.3);
+        }
+        
+        /* Мобильная версия */
+        @media (max-width: 768px) {
+            .slide { padding: 40px 20px; }
+            .slide-1 h1 { font-size: 2.5rem; }
+            .slide-1 .subtitle { font-size: 1.2rem; }
+            .capabilities { grid-template-columns: 1fr; }
+            .works-grid { grid-template-columns: 1fr; }
+            .process { flex-direction: column; }
+            .process-arrow { transform: rotate(90deg); }
+            .slide-5 .benefits { flex-direction: column; gap: 20px; }
+            h2 { font-size: 2rem !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSlide(1)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+        <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+    </div>
+
+    <!-- Слайд 1: Обложка -->
+    <section class="slide slide-1" id="slide-1">
+        <div class="icon-3d">🎯</div>
+        <h1>3D Моделирование<br>для производства</h1>
+        <p class="subtitle">От эскиза до готовой модели за 24 часа</p>
+        <p class="company">Для ООО «Эверест-Тех»</p>
+    </section>
+
+    <!-- Слайд 2: Возможности -->
+    <section class="slide slide-2" id="slide-2">
+        <h2>🛠️ Наши возможности</h2>
+        <div class="capabilities">
+            <div class="capability-card">
+                <div class="icon">📐</div>
+                <h3>STEP / IGES</h3>
+                <p>Параметрические модели для CAD/CAM систем и ЧПУ станков</p>
+            </div>
+            <div class="capability-card">
+                <div class="icon">📄</div>
+                <h3>DXF развёртки</h3>
+                <p>Готовые развёртки для лазерной резки и координатно-пробивных станков</p>
+            </div>
+            <div class="capability-card">
+                <div class="icon">🖨️</div>
+                <h3>STL визуализация</h3>
+                <p>3D модели для презентаций, согласований и 3D-печати прототипов</p>
+            </div>
+            <div class="capability-card">
+                <div class="icon">⚙️</div>
+                <h3>Параметризация</h3>
+                <p>Автогенерация моделей по размерам — калькуляторы и макросы</p>
+            </div>
+            <div class="capability-card">
+                <div class="icon">📊</div>
+                <h3>Чертежи</h3>
+                <p>Оформление по ЕСКД с размерами, допусками и спецификациями</p>
+            </div>
+            <div class="capability-card">
+                <div class="icon">🔄</div>
+                <h3>Реверс-инжиниринг</h3>
+                <p>Создание моделей по фото, образцам или техническим описаниям</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 3: Примеры работ -->
+    <section class="slide slide-3" id="slide-3">
+        <h2>✅ Примеры работ для Эверест-Тех</h2>
+        <div class="works-grid">
+            <div class="work-item">
+                <div class="preview">💡</div>
+                <div class="info">
+                    <h4>Светильник GX53</h4>
+                    <p>Встраиваемый светильник для станочного освещения</p>
+                    <span class="format">STL • 37 КБ</span>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="preview">🏗️</div>
+                <div class="info">
+                    <h4>Фасадная кассета 1000×1000</h4>
+                    <p>Развёртка со скрытым креплением и перфорацией Rv 5/8</p>
+                    <span class="format">DXF • 1.9 МБ</span>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="preview">📦</div>
+                <div class="info">
+                    <h4>КЛЦ-2-1.1</h4>
+                    <p>Развёртка корпуса 1227×2994 мм из STEP модели</p>
+                    <span class="format">DXF • 814 КБ</span>
+                </div>
+            </div>
+            <div class="work-item">
+                <div class="preview">🚧</div>
+                <div class="info">
+                    <h4>Сигнальные ограждения</h4>
+                    <p>Россети тип 2 и КГХ — полная продуктовая линейка</p>
+                    <span class="format">Презентация</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 4: Процесс -->
+    <section class="slide slide-4" id="slide-4">
+        <h2>⚡ Как мы работаем</h2>
+        <div class="process">
+            <div class="process-step">
+                <div class="number">1</div>
+                <div class="icon">📸</div>
+                <h4>Получаем ТЗ</h4>
+                <p>Фото, эскиз, образец или описание</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="number">2</div>
+                <div class="icon">📐</div>
+                <h4>Моделируем</h4>
+                <p>Создаём 3D модель с точными размерами</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="number">3</div>
+                <div class="icon">✅</div>
+                <h4>Согласуем</h4>
+                <p>Отправляем превью на проверку</p>
+            </div>
+            <div class="process-arrow">→</div>
+            <div class="process-step">
+                <div class="number">4</div>
+                <div class="icon">📁</div>
+                <h4>Передаём</h4>
+                <p>STEP, DXF или STL — готово к производству</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 5: CTA -->
+    <section class="slide slide-5" id="slide-5">
+        <h2>🚀 Готовы начать?</h2>
+        <div class="benefits">
+            <div class="benefit">
+                <div class="icon">⏱️</div>
+                <p>24 часа<br>на модель</p>
+            </div>
+            <div class="benefit">
+                <div class="icon">🎯</div>
+                <p>Точность<br>до 0.1 мм</p>
+            </div>
+            <div class="benefit">
+                <div class="icon">♻️</div>
+                <p>Правки<br>бесплатно</p>
+            </div>
+            <div class="benefit">
+                <div class="icon">💬</div>
+                <p>Связь<br>24/7</p>
+            </div>
+        </div>
+        <a href="https://t.me/vardges" class="cta-button">Обсудить проект →</a>
+    </section>
+
+    <script>
+        // Навигация по слайдам
+        function scrollToSlide(num) {
+            document.getElementById('slide-' + num).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Обновление активной точки при скролле
+        window.addEventListener('scroll', () => {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[index].classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
